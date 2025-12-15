@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - BimaZz Hosting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel */
+        :root {
+            --primary: #2d5be3;
+            --secondary: #1a3db0;
+            --accent: #ff6b6b;
+            --success: #28a745;
+            --warning: #ffc107;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #ffdd40;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Payment Container */
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 992px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #f0f0f0;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .method-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .method-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .method-item:hover {
+            background: #e9ecef;
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .method-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+
+        .method-number {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        .method-copy {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .method-copy:hover {
+            background: var(--secondary);
+        }
+
+        /* QRIS Section */
+        .qris-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .qris-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .qris-image {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .qris-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .qris-desc {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .view-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .view-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(45, 91, 227, 0.2);
+        }
+
+        /* Instructions */
+        .instructions {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .instructions-list {
+            list-style-type: none;
+            counter-reset: instruction-counter;
+        }
+
+        .instructions-list li {
+            counter-increment: instruction-counter;
+            margin-bottom: 1.2rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .instructions-list li:before {
+            content: counter(instruction-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .warning-box {
+            background: #fff8e6;
+            border-left: 4px solid var(--warning);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .warning-box strong {
+            color: #e6a700;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .contact-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .contact-btn.telegram {
+            background: #0088cc;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-methods, .qris-section, .instructions, .contact-section {
+                padding: 1.5rem;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-credit-card"></i>
+                    <div>
+                        <span>BimaZz Hosting</span>
+                        <div class="tagline">Payment Gateway</div>
+                    </div>
+                </div>
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Layanan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Page Title -->
+            <div class="page-title">
+                <h1>Payment BimaZz Hosting</h1>
+                <p>Pilih metode pembayaran yang tersedia dan ikuti petunjuknya</p>
+            </div>
+
+            <!-- Payment Container -->
+            <div class="payment-container">
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <h2 class="section-title">
+                        <i class="fas fa-wallet"></i> Metode Pembayaran
+                    </h2>
+                    <div class="method-list">
+                        <!-- Dana -->
+                        <div class="method-item">
+                            <div class="method-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="method-info">
+                                <h3>DANA</h3>
+                                <div class="method-number" id="danaNumber">085168712907</div>
+                                <button class="method-copy" data-number="085168712907">
+                                    <i class="fas fa-copy"></i> Salin Nomor
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Gopay -->
+                        <div class="method-item">
+                            <div class="method-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div class="method-info">
+                                <h3>GOPAY</h3>
+                                <div class="method-number" id="gopayNumber">085168712907</div>
+                                <button class="method-copy" data-number="085168712907">
+                                    <i class="fas fa-copy"></i> Salin Nomor
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QRIS Section -->
+                <div class="qris-section">
+                    <h2 class="qris-title">QRIS All Payment</h2>
+                    <div class="qris-image">
+                        <img src="https://i.ibb.co.com/GfCPV8wY/IMG-20251209-WA0392.jpg" alt="QRIS BimaZz Hosting">
+                    </div>
+                    <p class="qris-desc">Scan QRIS di atas untuk pembayaran via aplikasi bank, e-wallet, atau pembayaran digital lainnya.</p>
+                    <a href="https://i.ibb.co.com/GfCPV8wY/IMG-20251209-WA0392.jpg" target="_blank" class="view-btn">
+                        <i class="fas fa-external-link-alt"></i> Buka QRIS di Tab Baru
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h2 class="section-title">
+                    <i class="fas fa-clipboard-list"></i> Petunjuk Pembayaran
+                </h2>
+                <ol class="instructions-list">
+                    <li>Pilih salah satu metode pembayaran di atas (DANA, GOPAY, atau QRIS).</li>
+                    <li>Lakukan transfer sesuai dengan jumlah pembayaran yang diminta.</li>
+                    <li><strong>Jangan lupa screenshot bukti transfer</strong> setelah transaksi berhasil.</li>
+                    <li>Kirim bukti transfer ke WhatsApp atau Telegram Admin.</li>
+                    <li>Tunggu konfirmasi dari admin setelah mengirim bukti transfer.</li>
+                    <li>Setelah admin mengkonfirmasi, pesanan Anda akan segera diproses.</li>
+                </ol>
+                
+                <div class="warning-box">
+                    <strong><i class="fas fa-exclamation-circle"></i> PENTING:</strong> Jangan lupa kirim bukti transfer ke admin. Pesanan hanya akan diproses setelah admin mengkonfirmasi bukti transfer yang Anda kirim.
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2 class="contact-title">Ada Kendala?</h2>
+                <p class="contact-subtitle">Hubungi admin via WhatsApp atau Telegram untuk bantuan terkait pembayaran</p>
+                
+                <div class="contact-buttons">
+                    <a href="https://wa.me/6285168712907" target="_blank" class="contact-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Admin
+                    </a>
+                    <a href="https://t.me/BimaZzHosting" target="_blank" class="contact-btn telegram">
+                        <i class="fab fa-telegram"></i> Telegram Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                &copy; 2023 BimaZz Hosting. Semua hak dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Nomor berhasil disalin!</span>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin nomor ke clipboard
+        document.querySelectorAll('.method-copy').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                copyToClipboard(number);
+                showToast('Nomor berhasil disalin ke clipboard!');
+            });
+        });
+
+        // Fungsi copy ke clipboard
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        // Fungsi untuk menampilkan toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Tombol kembali ke halaman utama
+        document.getElementById('backBtn').addEventListener('click', function() {
+            // Jika ada halaman sebelumnya dalam history, kembali
+            if (document.referrer) {
+                window.history.back();
+            } else {
+                // Jika tidak, redirect ke halaman utama (ganti dengan URL yang sesuai)
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Efek hover untuk method items
+        document.querySelectorAll('.method-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Efek hover untuk tombol
+        document.querySelectorAll('.view-btn, .contact-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Alert untuk pengunjung yang menggunakan mobile
+        if (/Mobi|Android/i.test(navigator.userAgent)) {
+            // Jika pengguna mobile, tambahkan event untuk tap pada nomor
+            document.querySelectorAll('.method-number').forEach(number => {
+                number.addEventListener('click', function() {
+                    const num = this.textContent;
+                    copyToClipboard(num);
+                    showToast('Nomor berhasil disalin!');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
